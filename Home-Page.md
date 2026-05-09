@@ -4,7 +4,7 @@ Welcome to the official project documentation for our Telegram Bot solution. Thi
 
 ## 🚀 Quick Links
 * **Live Bot:** [t.me/YourBotHandle](https://t.me/YourBotHandle)
-* **Project Board:** [Link to GitHub Project]
+* **Project Board:** [(https://github.com/DUC2026-PGA-BuildSoft-Technology/Inventory_bot)]
 * **Team Organization:** [Link to GitHub Org]
 
 ## 📋 Project Summary
