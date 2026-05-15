@@ -5,8 +5,7 @@ Welcome to the official project documentation for our Telegram Bot solution. Thi
 ## 🚀 Quick Links
 * **Live Bot:** [t.me/YourBotHandle](https://t.me/YourBotHandle)
 * **Project Board:** [https://github.com/DUC2026-PGA-BuildSoft-Technology/Inventory_bot]
-* **Team Organization:** [Link to GitHub Org]
-
+* **Team Organization:** [Link to GitHub Org]](https://github.com/DUC2026-PGA-BuildSoft-Technology]
 ## 📋 Project Summary
 * **Selected Scenario:** [Insert Scenario Name, e.g., Bakong-Integrated Micro-Vendor]
 * **Mission:** To solve [Main Problem] for [Target SME] using automated Telegram workflows.
