@@ -2,14 +2,14 @@
 
 Welcome to the official project documentation for our Telegram Bot solution. This project is developed for the Software Project Development course (2026).
 
-## 🚀 Quick Links
+##  Quick Links
 * **Live Bot:** [t.me/SmartStockInventoryBot](https://t.me/SmartStockInventoryBot)
 * **Project Repository:** [https://github.com/DUC2026-PGA-BuildSoft-Technology/Inventory_bot](https://github.com/DUC2026-PGA-BuildSoft-Technology/Inventory_bot)
 * **Team Organization:** [https://github.com/DUC2026-PGA-BuildSoft-Technology](https://github.com/DUC2026-PGA-BuildSoft-Technology)
 
 ---
 
-## 📋 Project Summary
+##  Project Summary
 
 ### Selected Scenario
 Scenario 3.4, Smart-Stock Inventory Bot
@@ -39,7 +39,7 @@ A Telegram Bot connected to Google Sheets through a Node.js backend. The system 
 
 ---
 
-## 👥 Team Members
+##  Team Members
 
 | Name | Role | Responsibility |
 | :--- | :--- | :--- |
