@@ -3,7 +3,7 @@
 Welcome to the official project documentation for our Telegram Bot solution. This project is developed for the Software Project Development course (2026).
 
 ##  Quick Links
-* **Live Bot:** [t.me/SmartStockInventoryBot](https://t.me/SmartStockInventoryBot)
+* **Live Bot:** [@inventoryforduc_bot](https://t.me/SmartStockInventoryBot)
 * **Project Repository:** [https://github.com/DUC2026-PGA-BuildSoft-Technology/Inventory_bot](https://github.com/DUC2026-PGA-BuildSoft-Technology/Inventory_bot)
 * **Team Organization:** [https://github.com/DUC2026-PGA-BuildSoft-Technology](https://github.com/DUC2026-PGA-BuildSoft-Technology)
 
