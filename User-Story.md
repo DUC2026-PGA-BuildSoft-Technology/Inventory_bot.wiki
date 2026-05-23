@@ -1,4 +1,4 @@
-# User Stories and Feature Logic Map
+# User Stories with Persona, Technical Action, and Business Value
 
 # Smart-Stock Inventory Bot
 
@@ -8,56 +8,33 @@
 
 ## User Story
 
-As a shop owner or staff member,  
-I want to register automatically when I send `/start`,  
-So that the system can recognize me and save my account information.
+### Persona Role
+Shop Owner or Staff Member
+
+### Technical Action
+When the user sends `/start`, the Telegram bot captures the Telegram ID and checks PostgreSQL to determine whether the user already exists.
+
+### Business Value
+Allows the system to recognize users automatically and provide secure personalized access to inventory services.
 
 ---
 
-## Acceptance Criteria
-
-- User sends `/start`
-- System checks Telegram ID
-- If user does not exist:
-  - Create new account
-  - Save user data into PostgreSQL
-- If user exists:
-  - Display welcome back message
-
----
-
-## State Machine
+## Logic Flow
 
 ```text
-[Idle]
-   |
-   | User sends /start
-   v
-[Check User]
-   |
-   | User exists
-   v
-[Returning User]
-   |
-   | Send welcome back
-   v
-[Completed]
-
-OR
-
-[Check User]
-   |
-   | User not found
-   v
-[Create User]
-   |
-   | Save to database
-   v
-[New User Registered]
-   |
-   | Send welcome message
-   v
-[Completed]
+User sends /start
+        ↓
+Bot receives Telegram ID
+        ↓
+Check PostgreSQL database
+        ↓
+User exists?
+   ├── Yes → Welcome back message
+   └── No  → Register new user
+                    ↓
+             Save user data
+                    ↓
+             Send welcome message
 ```
 
 ---
@@ -66,52 +43,29 @@ OR
 
 ## User Story
 
-As a shop owner,  
-I want to check product stock using Telegram,  
-So that I can answer customer questions quickly.
+### Persona Role
+Shop Owner
+
+### Technical Action
+The user sends `/stock product_name` and the backend retrieves inventory information from PostgreSQL.
+
+### Business Value
+Allows the owner to answer customer questions quickly without contacting shop staff manually.
 
 ---
 
-## Acceptance Criteria
-
-- User sends `/stock product_name`
-- System searches inventory database
-- Display stock quantity
-- Display product status
-
----
-
-## State Machine
+## Logic Flow
 
 ```text
-[Idle]
-   |
-   | User sends /stock
-   v
-[Validate Product]
-   |
-   | Product exists
-   v
-[Fetch Inventory]
-   |
-   | Retrieve stock data
-   v
-[Send Stock Result]
-   |
-   v
-[Completed]
-
-OR
-
-[Validate Product]
-   |
-   | Product not found
-   v
-[Error State]
-   |
-   | Send product not found message
-   v
-[Completed]
+User sends /stock
+        ↓
+Validate product name
+        ↓
+Search inventory database
+        ↓
+Product found?
+   ├── Yes → Return stock quantity
+   └── No  → Return product not found
 ```
 
 ---
@@ -120,52 +74,29 @@ OR
 
 ## User Story
 
-As a staff member,  
-I want to update product quantity,  
-So that inventory data stays accurate.
+### Persona Role
+Shop Staff
+
+### Technical Action
+The user sends `/update product quantity` and the backend updates the product quantity in PostgreSQL.
+
+### Business Value
+Ensures inventory records remain accurate and updated in real time.
 
 ---
 
-## Acceptance Criteria
-
-- User sends `/update product quantity`
-- System validates input
-- Database updates stock quantity
-- Bot confirms update success
-
----
-
-## State Machine
+## Logic Flow
 
 ```text
-[Idle]
-   |
-   | User sends /update
-   v
-[Validate Input]
-   |
-   | Valid input
-   v
-[Update Database]
-   |
-   | Save new quantity
-   v
-[Send Success Message]
-   |
-   v
-[Completed]
-
-OR
-
-[Validate Input]
-   |
-   | Invalid input
-   v
-[Error State]
-   |
-   | Send invalid format message
-   v
-[Completed]
+User sends /update
+        ↓
+Validate input
+        ↓
+Update database quantity
+        ↓
+Save changes
+        ↓
+Return success message
 ```
 
 ---
@@ -174,57 +105,34 @@ OR
 
 ## User Story
 
-As a staff member,  
-I want to record product sales,  
-So that stock quantity decreases automatically.
+### Persona Role
+Shop Staff
+
+### Technical Action
+The user sends `/sell product quantity` and the backend subtracts inventory quantity from PostgreSQL.
+
+### Business Value
+Automatically tracks product sales and prevents inventory inconsistencies.
 
 ---
 
-## Acceptance Criteria
-
-- User sends `/sell product quantity`
-- System validates stock availability
-- Reduce stock quantity
-- Save transaction
-- Display remaining stock
-
----
-
-## State Machine
+## Logic Flow
 
 ```text
-[Idle]
-   |
-   | User sends /sell
-   v
-[Validate Product]
-   |
-   | Product exists
-   v
-[Check Stock]
-   |
-   | Enough stock
-   v
-[Reduce Inventory]
-   |
-   | Update database
-   v
-[Send Sale Confirmation]
-   |
-   v
-[Completed]
-
-OR
-
-[Check Stock]
-   |
-   | Not enough stock
-   v
-[Insufficient Stock]
-   |
-   | Send warning message
-   v
-[Completed]
+User sends /sell
+        ↓
+Validate product
+        ↓
+Check stock quantity
+        ↓
+Enough stock?
+   ├── Yes → Reduce inventory
+   │              ↓
+   │        Save transaction
+   │              ↓
+   │        Return remaining stock
+   │
+   └── No  → Return insufficient stock
 ```
 
 ---
@@ -233,112 +141,56 @@ OR
 
 ## User Story
 
-As an admin,  
-I want to manage products from a dashboard,  
-So that inventory can be maintained easily.
+### Persona Role
+Admin or Manager
+
+### Technical Action
+The admin manages products through a web dashboard connected to PostgreSQL using Create, Read, Update, and Delete operations.
+
+### Business Value
+Provides a centralized system for inventory management and reduces manual spreadsheet editing.
 
 ---
 
-## Acceptance Criteria
-
-- Admin can create product
-- Admin can view product list
-- Admin can update product
-- Admin can delete product
-
----
-
-## State Machine
+## Logic Flow
 
 ```text
-[Dashboard Open]
-   |
-   | Select Action
-   v
-[Create / Read / Update / Delete]
-   |
-   | Database operation success
-   v
-[Refresh Product List]
-   |
-   v
-[Completed]
-
-OR
-
-[Database Error]
-   |
-   | Show error notification
-   v
-[Completed]
+Admin opens dashboard
+        ↓
+Select CRUD operation
+        ↓
+Process database action
+        ↓
+Refresh inventory table
+        ↓
+Display updated results
 ```
 
 ---
 
-# 6. Authentication and Access Control
+# 6. Authentication and Role Management
 
 ## User Story
 
-As a system administrator,  
-I want to control user roles,  
-So that only authorized staff can manage inventory.
+### Persona Role
+System Administrator
+
+### Technical Action
+The backend checks user roles before allowing inventory operations.
+
+### Business Value
+Protects inventory data and restricts unauthorized access.
 
 ---
 
-## Acceptance Criteria
-
-- System checks user role
-- Admin has full access
-- Staff has limited access
-- Unauthorized users denied
-
----
-
-## State Machine
+## Logic Flow
 
 ```text
-[User Request]
-   |
-   | Check role
-   v
-[Authorization]
-   |
-   | Authorized
-   v
-[Access Granted]
-   |
-   v
-[Feature Access]
-
-OR
-
-[Authorization]
-   |
-   | Unauthorized
-   v
-[Access Denied]
-   |
-   | Send warning message
-   v
-[Completed]
-```
-
----
-
-# Overall System Flow
-
-```text
-Telegram User
-      ↓
-Telegram Bot
-      ↓
-Node.js Backend
-      ↓
-Business Logic
-      ↓
-PostgreSQL Database
-      ↓
-Return Response
-      ↓
-Telegram User
+User sends request
+        ↓
+Check user role
+        ↓
+Authorized?
+   ├── Yes → Allow access
+   └── No  → Deny request
 ```
