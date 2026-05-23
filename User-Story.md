@@ -1,75 +1,344 @@
-# Telegram Bot: Inventory Management
+# User Stories and Feature Logic Map
 
-This page outlines the core requirements, user stories, and acceptance criteria for the Inventory Management Telegram Bot. 
-
-## Table of Contents
-1. [Epic Overview](#epic-overview)
-2. [Feature-Level User Stories](#feature-level-user-stories)
-   * [1. View Stock Levels](#1-view-stock-levels)
-   * [2. Update Stock Quantities](#2-update-stock-quantities)
-   * [3. Add a New Product](#3-add-a-new-product)
-   * [4. Low Stock Alerts](#4-low-stock-alerts)
-   * [5. Access Control & Security](#5-access-control--security)
-3. [Acceptance Criteria](#acceptance-criteria)
+# Smart-Stock Inventory Bot
 
 ---
 
-## Epic Overview
-**As a** small business owner or warehouse manager,  
-**I want** to use a Telegram bot to interact with my inventory database,  
-**So that** I can check stock, update quantities, and receive alerts instantly from my phone without opening a dedicated app or logging into a desktop dashboard.
+# 1. User Registration Feature
 
----
+## User Story
 
-## Feature-Level User Stories
-
-### 1. View Stock Levels
-**User Story:** As an authorized user, I want to query the stock level of a specific item by typing its name or SKU, so that I can quickly tell a customer if an item is available.
-
-* **Commands:** 
-  * `/check [SKU]`
-  * `/search [Item Name]`
-* **Expected Output:** 
-  > 📦 **Item:** Coffee Beans (SKU: CB-01)  
-  > 📊 **Current Stock:** 45 units  
-  > 📍 **Location:** Shelf 3
-
-### 2. Update Stock Quantities
-**User Story:** As an authorized user, I want to add or remove stock directly in the chat, so that I can log incoming shipments or outgoing sales immediately.
-
-* **Commands:** 
-  * `/add [SKU] [Quantity]`
-  * `/remove [SKU] [Quantity]`
-* **Expected Output:** 
-  > ✅ Added 10 units to Coffee Beans. New total: 55 units.
-
-### 3. Add a New Product
-**User Story:** As a manager, I want to add a brand new product to the system through a conversational flow, so that I don't have to wait until I'm at my computer to register new inventory.
-
-* **Command:** `/newitem`
-* **Flow:** Triggers a step-by-step prompt asking for Name, SKU, Category, and Initial Quantity.
-* **Expected Output:** 
-  > ✅ New item 'Espresso Cups' (SKU: EC-02) saved with 20 units.
-
-### 4. Low Stock Alerts
-**User Story:** As a manager, I want the bot to proactively message me when an item falls below its minimum threshold, so that I can reorder before we run out completely.
-
-* **Trigger:** System detects `Current Stock < Minimum Threshold`.
-* **Expected Output (Push Notification):** 
-  > ⚠️ **Low Stock Alert:** Coffee Beans (SKU: CB-01) is down to 5 units! (Minimum required: 10).
-
-### 5. Access Control & Security
-**User Story:** As a business owner, I want the bot to only respond to approved Telegram User IDs, so that unauthorized people cannot view or manipulate my inventory data.
-
-* **Implementation details:** The bot middleware must intercept all incoming messages and check the `chat_id` or `user_id` against a whitelist database table before passing the command to the handler.
+As a shop owner or staff member,  
+I want to register automatically when I send `/start`,  
+So that the system can recognize me and save my account information.
 
 ---
 
 ## Acceptance Criteria
 
-| Feature | Scenario | Acceptance Criteria (Given / When / Then) |
-| :--- | :--- | :--- |
-| **Search** | Item exists | **Given** I am authorized, **When** I type `/check 123`, **Then** I see the item details and current stock. |
-| **Search** | Item missing | **Given** I am authorized, **When** I type `/check 999`, **Then** the bot replies "SKU 999 not found." |
-| **Update** | Negative stock | **Given** I have 5 units, **When** I type `/remove 123 10`, **Then** the bot warns "Insufficient stock. Only 5 remaining." |
-| **Security** | Unauthorized user | **Given** my Telegram ID is not in the DB, **When** I type `/check 123`, **Then** the bot replies "Access Denied" or ignores the message. |
+- User sends `/start`
+- System checks Telegram ID
+- If user does not exist:
+  - Create new account
+  - Save user data into PostgreSQL
+- If user exists:
+  - Display welcome back message
+
+---
+
+## State Machine
+
+```text
+[Idle]
+   |
+   | User sends /start
+   v
+[Check User]
+   |
+   | User exists
+   v
+[Returning User]
+   |
+   | Send welcome back
+   v
+[Completed]
+
+OR
+
+[Check User]
+   |
+   | User not found
+   v
+[Create User]
+   |
+   | Save to database
+   v
+[New User Registered]
+   |
+   | Send welcome message
+   v
+[Completed]
+```
+
+---
+
+# 2. Stock Checking Feature
+
+## User Story
+
+As a shop owner,  
+I want to check product stock using Telegram,  
+So that I can answer customer questions quickly.
+
+---
+
+## Acceptance Criteria
+
+- User sends `/stock product_name`
+- System searches inventory database
+- Display stock quantity
+- Display product status
+
+---
+
+## State Machine
+
+```text
+[Idle]
+   |
+   | User sends /stock
+   v
+[Validate Product]
+   |
+   | Product exists
+   v
+[Fetch Inventory]
+   |
+   | Retrieve stock data
+   v
+[Send Stock Result]
+   |
+   v
+[Completed]
+
+OR
+
+[Validate Product]
+   |
+   | Product not found
+   v
+[Error State]
+   |
+   | Send product not found message
+   v
+[Completed]
+```
+
+---
+
+# 3. Inventory Update Feature
+
+## User Story
+
+As a staff member,  
+I want to update product quantity,  
+So that inventory data stays accurate.
+
+---
+
+## Acceptance Criteria
+
+- User sends `/update product quantity`
+- System validates input
+- Database updates stock quantity
+- Bot confirms update success
+
+---
+
+## State Machine
+
+```text
+[Idle]
+   |
+   | User sends /update
+   v
+[Validate Input]
+   |
+   | Valid input
+   v
+[Update Database]
+   |
+   | Save new quantity
+   v
+[Send Success Message]
+   |
+   v
+[Completed]
+
+OR
+
+[Validate Input]
+   |
+   | Invalid input
+   v
+[Error State]
+   |
+   | Send invalid format message
+   v
+[Completed]
+```
+
+---
+
+# 4. Sales Recording Feature
+
+## User Story
+
+As a staff member,  
+I want to record product sales,  
+So that stock quantity decreases automatically.
+
+---
+
+## Acceptance Criteria
+
+- User sends `/sell product quantity`
+- System validates stock availability
+- Reduce stock quantity
+- Save transaction
+- Display remaining stock
+
+---
+
+## State Machine
+
+```text
+[Idle]
+   |
+   | User sends /sell
+   v
+[Validate Product]
+   |
+   | Product exists
+   v
+[Check Stock]
+   |
+   | Enough stock
+   v
+[Reduce Inventory]
+   |
+   | Update database
+   v
+[Send Sale Confirmation]
+   |
+   v
+[Completed]
+
+OR
+
+[Check Stock]
+   |
+   | Not enough stock
+   v
+[Insufficient Stock]
+   |
+   | Send warning message
+   v
+[Completed]
+```
+
+---
+
+# 5. CRUD Dashboard Feature
+
+## User Story
+
+As an admin,  
+I want to manage products from a dashboard,  
+So that inventory can be maintained easily.
+
+---
+
+## Acceptance Criteria
+
+- Admin can create product
+- Admin can view product list
+- Admin can update product
+- Admin can delete product
+
+---
+
+## State Machine
+
+```text
+[Dashboard Open]
+   |
+   | Select Action
+   v
+[Create / Read / Update / Delete]
+   |
+   | Database operation success
+   v
+[Refresh Product List]
+   |
+   v
+[Completed]
+
+OR
+
+[Database Error]
+   |
+   | Show error notification
+   v
+[Completed]
+```
+
+---
+
+# 6. Authentication and Access Control
+
+## User Story
+
+As a system administrator,  
+I want to control user roles,  
+So that only authorized staff can manage inventory.
+
+---
+
+## Acceptance Criteria
+
+- System checks user role
+- Admin has full access
+- Staff has limited access
+- Unauthorized users denied
+
+---
+
+## State Machine
+
+```text
+[User Request]
+   |
+   | Check role
+   v
+[Authorization]
+   |
+   | Authorized
+   v
+[Access Granted]
+   |
+   v
+[Feature Access]
+
+OR
+
+[Authorization]
+   |
+   | Unauthorized
+   v
+[Access Denied]
+   |
+   | Send warning message
+   v
+[Completed]
+```
+
+---
+
+# Overall System Flow
+
+```text
+Telegram User
+      ↓
+Telegram Bot
+      ↓
+Node.js Backend
+      ↓
+Business Logic
+      ↓
+PostgreSQL Database
+      ↓
+Return Response
+      ↓
+Telegram User
+```
