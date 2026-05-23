@@ -22,9 +22,30 @@
 * Meuon Chettra to create the Telegram bot with BotFather.
 * Yeuon Sochiet to prepare the dashboard UI mockup.
 
-**Next Step:**
-Start Sprint 1 by building the basic stock checking flow with Telegram Bot, Node.js backend, Google Sheets, and the CRUD dashboard.
+## Week 6: [5/16/2026] - User Registration & Database Integration
 
----
+Attending:
+LORN David, Udom Vathna, Meurn Chettra , Yeuon Sochiet and Lao Panha.
 
-*(Add new entries at the top of this page every week)*
+Status:
+Phase 2 Development
+
+Decisions Made:
+1. Completed Telegram bot setup using Telegraf.
+2. Implemented `/start` command.
+3. Connected Node.js backend with Neon PostgreSQL database.
+4. Added automatic user registration system.
+5. Stored Telegram user data into PostgreSQL.
+6. Added returning user detection logic.
+7. Created system architecture design.
+8. Finalized database schema for user management.
+
+Completed Tasks:
+* Created `.env` configuration
+* Connected Neon database
+* Created PostgreSQL users table
+* Added database connection pool
+* Added Telegram bot commands
+* Added Express.js server
+* Tested `/start` registration flow
+* Tested returning user workflow
