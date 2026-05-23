@@ -1,11 +1,14 @@
 # Interview Data (May 23, 2026)
 
-**Persona:**
-* **Developer:** Panha
-* **Owner:** David
-*(ចំណាំ៖ ទិន្នន័យបទសម្ភាសន៍សម្រាប់ Staff និង Stock Manager នឹងត្រូវបន្ថែមនៅពេលក្រោយ)*
+This document contains the interview transcripts gathered for the Telegram Inventory Management Bot project. Both Khmer and English translations are provided for each persona.
 
 ---
+
+## 1. Persona: Owner (David)
+**Role:** Business Owner  
+**Interviewer:** Panha (Developer)
+
+### 🇰🇭 ភាសាខ្មែរ (Khmer)
 
 **Developer (Panha):** 
 ទាក់ទងនឹងគម្រោងកម្មវិធី Telegram Bot តើបងនឹងប្រើប្រាស់វាយ៉ាងដូចម្តេចសម្រាប់អាជីវកម្មរបស់បង? ខ្ញុំដឹងថាបងមានសាខាចំនួន ៣។ តើអ្នកណាខ្លះជាអ្នកប្រើប្រាស់គោល?
@@ -13,15 +16,11 @@
 **Owner (David):** 
 Bot នេះគឺប្រើប្រាស់ជាចម្បងសម្រាប់បុគ្គលិក និងអ្នកគិតលុយ (Cashier)។ ពួកគាត់នឹងប្រើវាដើម្បីឆែកមើលស្តុកទំនិញបានលឿន នៅពេលអតិថិជនសួររកទំនិញណាមួយ។
 
----
-
 **Developer (Panha):** 
 តើបច្ចុប្បន្នបងគ្រប់គ្រងស្តុកដោយវិធីសាស្ត្រណាដែរ?
 
 **Owner (David):** 
 បច្ចុប្បន្ន យើងប្រើវិធីសាស្ត្រដោយដៃ។ បុគ្គលិកត្រូវដើរទៅមើលផ្ទាល់នៅតាមទីតាំងធ្នើរ រួចរាប់ចំនួនទំនិញដើម្បីដឹងថានៅសល់ប៉ុន្មាន។
-
----
 
 **Developer (Panha):** 
 តើបងចង់ឱ្យ Bot នេះមានមុខងារអ្វីខ្លះ? ដូចជាការបន្ថែមទំនិញ កែប្រែ លក់ ឬក៏ស្វែងរកទំនិញ?
@@ -29,15 +28,11 @@ Bot នេះគឺប្រើប្រាស់ជាចម្បងសម្�
 **Owner (David):** 
 ខ្ញុំចង់ឱ្យបុគ្គលិកអាចកែប្រែ និងតាមដានទិន្នន័យបានទាំងអស់។ ចំណុចសំខាន់បំផុតគឺការប្រើប្រាស់ Barcode (បាកូដ)។ ពេលអតិថិជនសួររកទំនិញ បុគ្គលិកអាច Scan ឬវាយបញ្ចូល Barcode ដើម្បីដឹងពីចំនួនស្តុកដែលនៅសល់ភ្លាមៗ។ នៅពេលមានការលក់ Bot ត្រូវកាត់ស្តុកដោយស្វ័យប្រវត្តិពីប្រព័ន្ធ ទើបទិន្នន័យស្តុករបស់យើងត្រឹមត្រូវជានិច្ច និងមិនមានការជាន់គ្នា។
 
----
-
 **Developer (Panha):** 
 តើព័ត៌មានអ្វីខ្លះអំពីទំនិញដែលយើងត្រូវរក្សាទុកក្នុងប្រព័ន្ធ? ដូចជាឈ្មោះ ឬប្រភេទ (Category)?
 
 **Owner (David):** 
 បាទ គឺត្រូវមានប្រភេទ (Category) ដូចជា កែវ ស្បែកជើង ខោ ជាដើម។ ហើយទំនិញនីមួយៗត្រូវភ្ជាប់ជាមួយ Barcode ឬលេខកូដសម្គាល់។
-
----
 
 **Developer (Panha):** 
 តើបងចង់គ្រប់គ្រងលើចំនួន (Quantity) និងតម្លៃ (Price) របស់ទំនិញផងដែរឬទេ?
@@ -45,15 +40,11 @@ Bot នេះគឺប្រើប្រាស់ជាចម្បងសម្�
 **Owner (David):** 
 បាទ យើងត្រូវដឹងទាំងតម្លៃ និងចំនួនស្តុកសរុបដែលនៅសល់។
 
----
-
 **Developer (Panha):** 
 តើ Bot នេះគួរប្រើប្រាស់ជាភាសាអ្វីដែរ?
 
 **Owner (David):** 
 គួរតែអាចប្រើបានទាំងភាសាអង់គ្លេស និងខ្មែរ។ ប៉ុន្តែសម្រាប់ការវាយបញ្ចូលឈ្មោះ និងកូដទំនិញ (Data Entry) គឺភាគច្រើនប្រើអក្សរឡាតាំង។
-
----
 
 **Developer (Panha):** 
 ជាចុងក្រោយ ទាក់ទងនឹងការទាញរបាយការណ៍ តើបងចង់បានរបាយការណ៍ប្រចាំថ្ងៃ ឬប្រចាំសប្តាហ៍?
@@ -61,42 +52,162 @@ Bot នេះគឺប្រើប្រាស់ជាចម្បងសម្�
 **Owner (David):** 
 ខ្ញុំត្រូវការរបាយការណ៍លក់ប្រចាំថ្ងៃ។ របាយការណ៍នោះត្រូវសង្ខេបថាយើងលក់ទំនិញអ្វីខ្លះ លម្អិតតាមប្រភេទ (Category) និងបង្ហាញពីទំហំទឹកប្រាក់លក់បានសរុបប្រចាំថ្ងៃ។
 
----
-
 **Developer (Panha):** 
 អរគុណច្រើនបង សម្រាប់ការចំណាយពេលឆ្លើយសំណួរទាំងនេះ!
 
-# Interview Data - Staff/Seller
-
-**Persona:**
-* **Developer:** Panha
-* **Seller (Staff):** [Chettra]
-
----
+### 🇬🇧 English
 
 **Developer (Panha):** 
-សួស្ដីបង ក្នុងនាមបងជាបុគ្គលិកផ្នែកលក់ តើរាល់ថ្ងៃបងលក់ទំនិញប្រមាណប៉ុន្មានប្រភេទដែរបង?
+Regarding the Telegram bot project, how will this bot be used for your business? I understand you have 3 branches. Who are the primary users going to be?
 
-**Seller (Chettra):** 
-រាល់ថ្ងៃយើងមានលក់ទំនិញប្រហែល ៥ ទៅ ៦ ប្រភេទ។
+**Owner (David):** 
+The bot is mainly for our staff and cashiers. They will use it to quickly check stock when customers ask about item availability.
+
+**Developer (Panha):** 
+How do you currently manage your stock?
+
+**Owner (David):** 
+Right now, it's a manual process. Staff have to physically go to the shelves, check the locations, and count the items to see how many are left.
+
+**Developer (Panha):** 
+What specific features do you want the bot to have? Should it include adding, editing, selling, or searching for products?
+
+**Owner (David):** 
+I want staff to be able to update and track everything. The most important part is barcode integration. When a customer asks if an item is in stock, staff should be able to scan or type the barcode to instantly see the remaining quantity. When an item is sold, the bot needs to automatically deduct it from the system so the inventory is always up to date and doesn't overlap.
+
+**Developer (Panha):** 
+What product details do we need to store in the system? Names, categories?
+
+**Owner (David):** 
+Yes, it must have categories like glasses, shoes, pants, etc. Every item needs to be linked to a barcode or item code.
+
+**Developer (Panha):** 
+Do you also want to track the quantity and price of the items?
+
+**Owner (David):** 
+Yes, we need to track both the price and the total stock quantities available.
+
+**Developer (Panha):** 
+What language should the bot interface be in?
+
+**Owner (David):** 
+It should support both English and Khmer. However, the actual data entry for product names and codes will mostly be in Latin characters.
+
+**Developer (Panha):** 
+Lastly, regarding reports, do you need daily or weekly reports?
+
+**Owner (David):** 
+I need daily sales reports. The report should summarize what items were sold, provide details by category, and show the total sales value for the day.
+
+**Developer (Panha):** 
+Thank you so much for your time and for answering these questions!
 
 ---
+
+## 2. Persona: Seller 1 (Chettra)
+**Role:** Sales Staff  
+**Interviewer:** Panha (Developer)
+
+### 🇰🇭 ភាសាខ្មែរ (Khmer)
+
+**Developer (Panha):** 
+សួស្ដីបង! ក្នុងនាមបងជាបុគ្គលិកផ្នែកលក់ តើរាល់ថ្ងៃបងលក់ទំនិញប្រមាណប៉ុន្មានប្រភេទដែរបង?
+
+**Seller 1 (Chettra):** 
+រាល់ថ្ងៃយើងមានលក់ទំនិញប្រហែល ៥ ទៅ ៦ ប្រភេទ។
 
 **Developer (Panha):** 
 ពេលបងលក់ទំនិញម្ដងៗ តើបងជួបប្រទះបញ្ហាអ្វីខ្លះដែរបង?
 
-**Seller (Chettra):** 
+**Seller 1 (Chettra):** 
 បញ្ហាធំគឺការទំនាក់ទំនងនៅមានភាពយឺតយ៉ាវ។
-
----
 
 **Developer (Panha):** 
 នៅក្នុងប្រព័ន្ធកម្មវិធីនេះ តើបងចង់ឲ្យខាងប្អូនបន្ថែមមុខងារ (Feature) អ្វីខ្លះ ដើម្បីជួយដោះស្រាយបញ្ហារបស់បង?
 
-**Seller (Chettra):** 
+**Seller 1 (Chettra):** 
 ខ្ញុំចង់ឲ្យកម្មវិធីនេះមានភាពរហ័ស និងងាយស្រួលក្នុងការទំនាក់ទំនង (ឆែកមើលទំនិញបានលឿន)។
-
----
 
 **Developer (Panha):** 
 អរគុណច្រើនបង។
+
+### 🇬🇧 English
+
+**Developer (Panha):** 
+Hello! As a sales staff member, roughly how many types of products do you sell every day?
+
+**Seller 1 (Chettra):** 
+Every day, we sell about 5 to 6 types of products.
+
+**Developer (Panha):** 
+When you are selling products, what kind of problems do you encounter?
+
+**Seller 1 (Chettra):** 
+The main problem is that communication is slow.
+
+**Developer (Panha):** 
+In this bot system, what features do you want our team to add to help solve your problem?
+
+**Seller 1 (Chettra):** 
+I want the system to be fast and make communication (checking products) easy.
+
+**Developer (Panha):** 
+Thank you so much.
+
+---
+
+## 3. Persona: Seller 2 (Sochhiet)
+**Role:** Sales Staff  
+**Interviewer:** Panha (Developer)
+
+### 🇰🇭 ភាសាខ្មែរ (Khmer)
+
+**Developer (Panha):** 
+សួស្ដីបង! ក្នុងនាមបងជាបុគ្គលិកផ្នែកលក់ ខ្ញុំមានសំណួរចង់សួរបង។ តើរាល់ថ្ងៃបងលក់ទំនិញប្រមាណប៉ុន្មានប្រភេទដែរបង?
+
+**Seller 2 (Sochhiet):** 
+ចាសបង ទំនិញដែលខ្ញុំលក់មានប្រហែលជា ៥ ទៅ ៦ ប្រភេទ។
+
+**Developer (Panha):** 
+ពេលបងលក់ទំនិញម្ដងៗ តើបងជួបប្រទះបញ្ហាអ្វីខ្លះដែរបង?
+
+**Seller 2 (Sochhiet):** 
+ខ្ញុំជួបប្រទះបញ្ហាធំៗពីរ។ បញ្ហាទី១ គឺអត់ដឹងថាទំនិញនៅក្នុងស្តុកនៅសល់ចំនួនប៉ុន្មាន។ ហើយបញ្ហាទី២ គឺខ្ញុំពិបាកក្នុងការស្រង់របាយការណ៍ទិន្នន័យទំនិញដែលបានលក់ចេញ។
+
+**Developer (Panha):** 
+ទាក់ទងជាមួយនឹងបញ្ហាទាំងពីរហ្នឹង តើបញ្ហាមួយណាដែលបងចំណាយពេលយូរជាងគេ?
+
+**Seller 2 (Sochhiet):** 
+គឺបញ្ហាក្នុងការឆែកមើលស្តុកទំនិញ ថាតើឥវ៉ាន់លក់អស់ប៉ុន្មាន និងនៅសល់ប៉ុន្មានហ្នឹងឯង។
+
+**Developer (Panha):** 
+ចំពោះកម្មវិធី Telegram Bot ដែលយើងកំពុងធ្វើនេះ តើបងចង់ឲ្យខាងខ្ញុំបន្ថែមមុខងារ (Feature) អ្វីខ្លះ ដើម្បីជួយសម្រួលដល់បញ្ហារបស់បង?
+
+**Seller 2 (Sochhiet):** 
+ខ្ញុំចង់ឲ្យបន្ថែមមុខងារដែលអាចមើលស្តុកទំនិញបានលឿន ដើម្បីដឹងថាឥវ៉ាន់នៅសល់ ឬអស់។ ហើយមួយទៀត ចង់ឲ្យបន្ថែមមុខងារសម្រាប់ស្រង់របាយការណ៍ទិន្នន័យនៃការលក់ផងដែរ។
+
+### 🇬🇧 English
+
+**Developer (Panha):** 
+Hello! As a sales staff member, I have a question for you. Roughly how many types of products do you sell every day?
+
+**Seller 2 (Sochhiet):** 
+Yes, the products I sell consist of about 5 to 6 types.
+
+**Developer (Panha):** 
+When selling products, what problems do you usually face?
+
+**Seller 2 (Sochhiet):** 
+I face two main problems. First, I don't know exactly how many items are left in stock. Second, it is difficult for me to extract or generate sales data reports.
+
+**Developer (Panha):** 
+Regarding those two issues, which one takes up most of your time?
+
+**Seller 2 (Sochhiet):** 
+It is the problem of checking the product stock to see how many have been sold and how many are left.
+
+**Developer (Panha):** 
+For this Telegram Bot we are building, what features do you want us to add to help ease your problems?
+
+**Seller 2 (Sochhiet):** 
+I want you to add a feature to quickly view the stock to know if items are available or out of stock. Additionally, I want a feature to extract sales data reports.
