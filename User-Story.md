@@ -1,34 +1,34 @@
-# Telegram Inventory Management Bot 📦
+# Data Collection (date 23/5/2026 )
 
-## Project Overview
-A Telegram-based inventory management and Point of Sale (POS) bot designed to streamline operations across 3 retail branches. The bot replaces manual stock counting by allowing staff to check real-time inventory, process sales, and automate stock deductions directly from Telegram.
+## សេចក្តីផ្តើម (Project Overview)
+នេះជាកម្មវិធី Telegram Bot សម្រាប់គ្រប់គ្រងស្តុក និងការលក់ (POS) ដែលបង្កើតឡើងដើម្បីសម្រួលដល់ប្រតិបត្តិការអាជីវកម្មទាំង ៣ សាខា។ Bot នេះនឹងជំនួសការរាប់ស្តុកដោយដៃ តាមរយៈការអនុញ្ញាតឱ្យបុគ្គលិកឆែកស្តុកភ្លាមៗ (Real-time) កត់ត្រាការលក់ និងកាត់ស្តុកដោយស្វ័យប្រវត្តិតាមរយៈ Telegram។
 
-## Target Audience
-* **Store Owners:** To monitor daily sales and overall inventory health.
-* **Staff / Cashiers:** To quickly verify stock availability for customers and process transactions.
+## អ្នកប្រើប្រាស់គោលដៅ (Target Audience)
+* **ម្ចាស់ហាង៖** សម្រាប់តាមដានការលក់ប្រចាំថ្ងៃ និងគ្រប់គ្រងទិន្នន័យស្តុករួម។
+* **បុគ្គលិក / អ្នកគិតលុយ៖** សម្រាប់ឆែកទំនិញជូនអតិថិជន និងបញ្ចូលប្រតិបត្តិការលក់។
 
-## Core Features
-* **Real-Time Stock Inquiry:** Staff can scan or input a product's barcode to instantly check remaining stock levels without leaving the sales floor.
-* **Automated Stock Deduction:** When a sale is logged, the system automatically deducts the sold quantity from the central database to maintain accurate inventory.
-* **CRUD Operations:** Authorized staff can Add, Edit, and Track product details.
-* **Multi-Language Support:** The bot interface supports both **English** and **Khmer**, with database entry fully supporting Latin characters.
+## មុខងារសំខាន់ៗ (Core Features)
+* **ឆែកស្តុកភ្លាមៗ (Real-Time Stock Inquiry)៖** បុគ្គលិកអាច Scan ឬវាយបញ្ចូល Barcode ដើម្បីដឹងពីចំនួនស្តុកដែលនៅសល់បានលឿន ដោយមិនចាំបាច់ដើរទៅមើលផ្ទាល់។
+* **កាត់ស្តុកដោយស្វ័យប្រវត្តិ (Automated Stock Deduction)៖** រាល់ពេលមានការលក់ ប្រព័ន្ធនឹងកាត់ចំនួនទំនិញចេញពីទិន្នន័យរួមដោយស្វ័យប្រវត្តិ ដើម្បីធានាភាពត្រឹមត្រូវនៃស្តុក។
+* **គ្រប់គ្រងទិន្នន័យ (CRUD Operations)៖** បុគ្គលិកដែលមានសិទ្ធិអាច បន្ថែម កែប្រែ និងតាមដានព័ត៌មានទំនិញ។
+* **ភាសាប្រើប្រាស់ (Multi-Language)៖** គាំទ្រទាំងភាសាខ្មែរ និងអង់គ្លេស ចំណែកឯការបញ្ចូលទិន្នន័យ (Data Entry) គាំទ្រអក្សរឡាតាំង។
 
-## Product Data Model
-Each item in the database will track the following attributes:
-* `Item Name`
-* `Category` (e.g., Glasses, Shoes, Pants)
-* `Barcode / SKU` (Primary Key for quick scanning)
-* `Price`
-* `Current Quantity`
+## ព័ត៌មានទំនិញដែលត្រូវរក្សាទុក (Product Data Model)
+ទំនិញនីមួយៗនៅក្នុងមូលដ្ឋានទិន្នន័យ (Database) នឹងត្រូវរក្សាទុកនូវព័ត៌មានដូចជា៖
+* `ឈ្មោះទំនិញ` (Item Name)
+* `ប្រភេទ` (Category) ឧ. កែវ, ស្បែកជើង, ខោ
+* `Barcode / លេខកូដទំនិញ` (Primary Key សម្រាប់ Scan លឿន)
+* `តម្លៃ` (Price)
+* `ចំនួនស្តុកបច្ចុប្បន្ន` (Current Quantity)
 
-## Reporting & Analytics
-* **Daily Sales Reports:** Automated summaries generated at the end of each day.
-* **Report Data Points:** 
-  * Total items sold.
-  * Breakdown of sales by category.
-  * Total revenue generated.
+## របាយការណ៍ និងការវិភាគ (Reporting & Analytics)
+* **របាយការណ៍លក់ប្រចាំថ្ងៃ៖** បង្កើតដោយស្វ័យប្រវត្តិនៅចុងម៉ោងការងាររៀងរាល់ថ្ងៃ។
+* **ទិន្នន័យក្នុងរបាយការណ៍រួមមាន៖**
+  * ចំនួនទំនិញលក់ចេញសរុប
+  * ការបែងចែកការលក់ទៅតាមប្រភេទ (Category)
+  * ចំណូលសរុបប្រចាំថ្ងៃ
 
-## Current Pain Points Addressed
-* Eliminates the need for manual, physical stock counting.
-* Reduces customer wait times by providing instant stock availability answers.
-* Centralizes inventory data across all 3 branch locations.
+## ដំណោះស្រាយចំពោះបញ្ហាបច្ចុប្បន្ន (Pain Points Addressed)
+* លុបបំបាត់ការដើររាប់ស្តុកទំនិញដោយដៃ។
+* កាត់បន្ថយពេលវេលារង់ចាំរបស់អតិថិជន ដោយផ្តល់ព័ត៌មានស្តុកបានលឿន និងច្បាស់លាស់។
+* ប្រមូលផ្តុំទិន្នន័យស្តុកពីគ្រប់សាខាទាំង ៣ មកកន្លែងតែមួយ ងាយស្រួលក្នុងការគ្រប់គ្រង។
