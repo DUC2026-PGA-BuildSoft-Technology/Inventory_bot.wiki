@@ -1,5 +1,5 @@
 # Software Requirements Specification (SRS)
-**Project Name:** Telegram Inventory Management & POS Bot  
+**Project Name:** Telegram Inventory Management Bot  
 **Date:** May 23, 2026  
 **Document Version:** v1.0  
 
