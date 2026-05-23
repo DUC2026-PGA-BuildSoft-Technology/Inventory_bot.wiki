@@ -1,6 +1,6 @@
 # Interview Data (May 23, 2026)
 
-This document contains the interview transcripts gathered for the Telegram Inventory Management Bot project. Both Khmer and English translations are provided for each persona.
+This document contains the complete set of interview transcripts gathered from the stakeholder meetings for the Telegram Inventory Management Bot project. Both Khmer and English translations are provided for each persona.
 
 ---
 
@@ -20,7 +20,7 @@ Bot នេះគឺប្រើប្រាស់ជាចម្បងសម្�
 តើបច្ចុប្បន្នបងគ្រប់គ្រងស្តុកដោយវិធីសាស្ត្រណាដែរ?
 
 **Owner (David):** 
-បច្ចុប្បន្ន យើងប្រើវិធីសាស្ត្រដោយដៃ។ បុគ្គលិកត្រូវដើរទៅមើលផ្ទាល់នៅតាមទីតាំងធ្នើរ រួចរាប់ចំនួនទំនិញដើម្បីដឹងថានៅសល់ប៉ុន្មាន។
+បច្ចុប្បន្ន យើងប្រើវិធីសាស្ត្រដោយដៃ。 បុគ្គលិកត្រូវដើរទៅមើលផ្ទាល់នៅតាមទីតាំងធ្នើរ រួចរាប់ចំនួនទំនិញដើម្បីដឹងថានៅសល់ប៉ុន្មាន។
 
 **Developer (Panha):** 
 តើបងចង់ឱ្យ Bot នេះមានមុខងារអ្វីខ្លះ? ដូចជាការបន្ថែមទំនិញ កែប្រែ លក់ ឬក៏ស្វែងរកទំនិញ?
@@ -181,7 +181,7 @@ Thank you so much.
 គឺបញ្ហាក្នុងការឆែកមើលស្តុកទំនិញ ថាតើឥវ៉ាន់លក់អស់ប៉ុន្មាន និងនៅសល់ប៉ុន្មានហ្នឹងឯង។
 
 **Developer (Panha):** 
-ចំពោះកម្មវិធី Telegram Bot ដែលយើងកំពុងធ្វើនេះ តើបងចង់ឲ្យខាងខ្ញុំបន្ថែមមុខងារ (Feature) អ្វីខ្លះ ដើម្បីជួយសម្រួលដល់បញ្ហារបស់បង?
+ចំពោះកម្មវិធី Telegram Bot ដែលយើងកំពុងធ្វើនេះ តើបងចង់ឲ្យខាងខ្ញុំបន្ថែមមុខងារ (Feature) អ្វីខ្លះ ដើម្បីជួយសម្រួលដល់បញ្ហារបង?
 
 **Seller 2 (Sochhiet):** 
 ខ្ញុំចង់ឲ្យបន្ថែមមុខងារដែលអាចមើលស្តុកទំនិញបានលឿន ដើម្បីដឹងថាឥវ៉ាន់នៅសល់ ឬអស់។ ហើយមួយទៀត ចង់ឲ្យបន្ថែមមុខងារសម្រាប់ស្រង់របាយការណ៍ទិន្នន័យនៃការលក់ផងដែរ។
@@ -211,3 +211,67 @@ For this Telegram Bot we are building, what features do you want us to add to he
 
 **Seller 2 (Sochhiet):** 
 I want you to add a feature to quickly view the stock to know if items are available or out of stock. Additionally, I want a feature to extract sales data reports.
+
+---
+
+## 4. Persona: Stock Manager
+**Role:** Stock Management  
+**Interviewer:** Panha (Developer)
+
+### 🇰🇭 ភាសាខ្មែរ (Khmer)
+
+**Developer (Panha):** 
+សួស្ដីបង! ក្នុងនាមបងជាអ្នកគ្រប់គ្រងស្តុក ខ្ញុំមានសំណួរមួយចំនួនចង់សួររកបង។ នៅពេលគ្រប់គ្រងស្តុកម្តងៗ តើបងជួបប្រទះនឹងបញ្ហាអ្វីខ្លះដែរ?
+
+**Stock Manager:** 
+បាទ ក្នុងនាមខ្ញុំជាអ្នកគ្រប់គ្រងស្តុក គឺខ្ញុំជួបបញ្ហាទាក់ទងនឹងការនាំចូលស្តុក (Stock In) និងការនាំចេញស្តុក (Stock Out)។ នៅពេលដែលខ្ញុំកត់ត្រាទិន្នន័យ ភាគច្រើនគឺតែងតែភ្លេចបញ្ចូលទំនិញ (Product) ឬក៏បាត់បង់ទិន្នន័យជាដើមបង។
+
+**Developer (Panha):** 
+ប្រសិនបើមានកម្មវិធី Telegram Bot មួយ តើមានមុខងារ (Feature) អ្វីខ្លះដែលបងចង់ដាក់បញ្ចូល ដើម្បីជួយសម្រួលដល់ការគ្រប់គ្រងស្តុករបស់បង?
+
+**Stock Manager:** 
+ចំពោះមុខងារ (Feature) គឺខ្ញុំចង់បានដូចជា ការបន្ថែមស្តុក (Add Stock) ការនាំចេញស្តុក (Stock Out) និងការកែប្រែបច្ចុប្បន្នភាពស្តុក (Update Stock)។ ដូចជានៅពេលដែលយើងធ្វើការ Stock In យើងចង់ឱ្យមានទិន្នន័យច្បាស់លាស់ ហើយយើងអាចនឹងមានការភ្ជាប់ជាមួយវិក្កយបត្រ (Receipt) បន្ថែម នៅពេលដែលយើង Add ឬ Stock In ទំនិញចូលទៅក្នុងស្តុក។
+
+**Developer (Panha):** 
+អរគុណច្រើនបង។ បើមានប្រព័ន្ធផ្ដល់ដំណឹង (Notification) តើបងចង់ឱ្យវាផ្ដល់ដំណឹងនៅពេលណាខ្លះដែរ?
+
+**Stock Manager:** 
+ចំពោះការផ្ដល់ដំណឹង (Notification) គឺខ្ញុំចង់ឱ្យមាននៅពេលដែលស្តុកទាប (Low Stock) អស់ស្តុក (Out of Stock) នៅពេលដែលយើងធ្វើការនាំចូលស្តុក (Stock In) និងនៅពេលមានការកែប្រែបច្ចុប្បន្នភាពស្តុក (Stock Update)។
+
+**Developer (Panha):** 
+ចុះបើមានការកែប្រែស្តុកម្តងៗ តើបងចង់ឱ្យប្រព័ន្ធផ្ញើរបាយការណ៍ (Report) ទៅកាន់នរណាខ្លះ?
+
+**Stock Manager:** 
+ចំពោះការកែប្រែទិន្នន័យស្តុក គឺខ្ញុំចង់ឱ្យវាលោត Report ទៅកាន់ម្ចាស់ហាង (Owner) ខ្លួនយើងផ្ទាល់ជាអ្នកគ្រប់គ្រងស្តុក (Stock Management) និងបុគ្គលិកផ្នែកដទៃទៀត (Staff)។
+
+**Developer (Panha):** 
+អរគុណច្រើនបង។
+
+### 🇬🇧 English
+
+**Developer (Panha):** 
+Hello! As a stock manager, I have a few questions for you. When managing the stock, what kind of challenges or problems do you encounter?
+
+**Stock Manager:** 
+Yes, as a stock manager, I face issues regarding stock-in and stock-out processes. When I manually record the data, I often forget certain products or even lose the data entirely.
+
+**Developer (Panha):** 
+If we build a Telegram Bot, what features would you like to include to assist with your stock management?
+
+**Stock Manager:** 
+For features, I would like to have Add Stock, Stock Out, and Stock Update capabilities. For instance, when we perform a Stock In, we want to have clear data logged, and we should also be able to attach/generate a receipt or invoice when adding or stocking in products.
+
+**Developer (Panha):** 
+Thank you. If there is a notification system, when exactly would you want to receive alerts?
+
+**Stock Manager:** 
+For notifications, I want alerts for Low Stock situations, Out of Stock statuses, when a new Stock In happens, and during general Stock Updates.
+
+**Developer (Panha):** 
+If there are updates or changes made to the stock data, who should the system send the reports to?
+
+**Stock Manager:** 
+For stock adjustments, I want the system to report directly to the Owner, to myself as the Stock Manager, and to the Staff members.
+
+**Developer (Panha):** 
+Thank you so much.
