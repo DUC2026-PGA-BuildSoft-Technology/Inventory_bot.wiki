@@ -78,7 +78,7 @@ Bot sends response back to user
 
 ---
 
-## 2. Database Schema
+# 2. Database Schema
 
 The Smart-Stock Inventory Bot uses PostgreSQL with Neon Database for storing user information and inventory data.
 
