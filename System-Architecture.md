@@ -86,7 +86,7 @@ The Smart-Stock Inventory Bot uses PostgreSQL with Neon Database for storing use
 
 # Database: `smart_stock_inventory`
 
-## 1.1 Users Table
+## 2.1 Users Table
 
 Stores Telegram user registration data.
 
