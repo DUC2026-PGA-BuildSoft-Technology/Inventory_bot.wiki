@@ -1,6 +1,6 @@
 # System Architecture
 
-## 1. Smart-Stock Inventory Bot Architecture
+# 1. Smart-Stock Inventory Bot Architecture
 
 ```text
 +-------------------+
@@ -33,7 +33,7 @@
 
 ---
 
-# 1.1 System Workflow
+## 1.1 System Workflow
 
 ```text
 User sends Telegram command
@@ -51,7 +51,7 @@ Bot sends response back to user
 
 ---
 
-# 1.2 Components Used
+## 1.2 Components Used
 
 | Component | Purpose |
 | :--- | :--- |
@@ -67,7 +67,7 @@ Bot sends response back to user
 
 ---
 
-# 1.3 Architecture Benefits
+## 1.3 Architecture Benefits
 
 - Real-time Telegram communication
 - Secure database storage
@@ -78,7 +78,7 @@ Bot sends response back to user
 
 ---
 
-# 2. Database Schema
+## 2. Database Schema
 
 The Smart-Stock Inventory Bot uses PostgreSQL with Neon Database for storing user information and inventory data.
 
