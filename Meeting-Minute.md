@@ -1,5 +1,102 @@
 # Meeting Minutes Log
 
+## Week 8: [5/30/2026] - Inventory Module & Dashboard Planning
+
+**Attending:** LORN David, Udom Vathana, Lao Panha, Meuon Chettra, Yeuon Sochiet.
+
+**Status:** Sprint Development
+
+**Decisions Made:**
+1. Completed user registration testing.
+2. Started inventory management module development.
+3. Designed inventory database structure.
+4. Planned CRUD dashboard architecture.
+5. Confirmed Render deployment workflow.
+6. Added system health check endpoint.
+7. Prepared project for deployment testing.
+
+**Completed Tasks:**
+* Tested Telegram user registration.
+* Verified PostgreSQL database operations.
+* Designed product inventory table.
+* Implemented health check API.
+* Planned dashboard CRUD workflow.
+* Updated GitHub Project Board.
+
+**Action Items:**
+* LORN David to update project documentation and sprint report.
+* Udom Vathana to implement `/stock` command.
+* Lao Panha to prepare inventory sample data.
+* Meuon Chettra to implement `/update` command.
+* Yeuon Sochiet to design CRUD dashboard interface.
+
+---
+
+## Week 7: [5/23/2026] - Inventory Command Development
+
+**Attending:** LORN David, Udom Vathana, Lao Panha, Meuon Chettra, Yeuon Sochiet.
+
+**Status:** Feature Development
+
+**Decisions Made:**
+1. Started inventory management feature development.
+2. Defined product database schema.
+3. Designed Telegram command workflow.
+4. Finalized inventory CRUD requirements.
+5. Established API structure for future dashboard integration.
+
+**Completed Tasks:**
+* Created inventory table structure.
+* Designed `/stock` command logic.
+* Designed `/update` command logic.
+* Designed `/sell` command logic.
+* Updated project architecture documentation.
+* Tested database connectivity.
+
+**Action Items:**
+* LORN David to review sprint progress.
+* Udom Vathana to implement inventory commands.
+* Lao Panha to validate inventory data structure.
+* Meuon Chettra to test command responses.
+* Yeuon Sochiet to prepare dashboard wireframe.
+
+---
+
+## Week 6: [5/16/2026] - User Registration & Database Integration
+
+**Attending:** LORN David, Udom Vathana, Lao Panha, Meuon Chettra, Yeuon Sochiet.
+
+**Status:** Phase 2 Development
+
+**Decisions Made:**
+1. Completed Telegram bot setup using Telegraf.
+2. Implemented `/start` command.
+3. Connected Node.js backend with Neon PostgreSQL database.
+4. Added automatic user registration system.
+5. Stored Telegram user data into PostgreSQL.
+6. Added returning user detection logic.
+7. Created system architecture design.
+8. Finalized database schema for user management.
+
+**Completed Tasks:**
+* Created `.env` configuration.
+* Connected Neon PostgreSQL database.
+* Created PostgreSQL users table.
+* Added database connection pool.
+* Added Telegram bot commands.
+* Added Express.js server.
+* Tested `/start` registration flow.
+* Tested returning user workflow.
+
+**Action Items:**
+* LORN David to update project Wiki documentation.
+* Udom Vathana to improve database queries.
+* Lao Panha to review database structure.
+* Meuon Chettra to test Telegram bot integration.
+* Yeuon Sochiet to prepare dashboard requirements.
+
+---
+
 ## Week 5: [5/9/2026] - Project Realignment
 
 **Attending:** LORN David, Udom Vathana, Lao Panha, Meuon Chettra, Yeuon Sochiet.
@@ -10,42 +107,31 @@
 1. Selected Scenario 3.4, Smart-Stock Inventory Bot.
 2. Confirmed the business case as a wholesale garment or electronics shop in Orussey Market.
 3. Reset the repository to remove leaked API keys.
-4. Finalised Node.js as the backend language.
-5. Confirmed Google Sheets as the inventory database.
+4. Finalized Node.js as the backend language.
+5. Confirmed PostgreSQL as the database solution.
 6. Confirmed Render as the hosting platform.
-
+7. Defined the Minimum Viable Bot commands.
+8. Established GitHub workflow and branching strategy.
 
 **Action Items:**
-* LORN David to finish the Wiki setup.
-* Udom Vathana to link the first 3 Issues to the Project Board.
-* Lao Panha to prepare the Google Sheets inventory structure.
-* Meuon Chettra to create the Telegram bot with BotFather.
+* LORN David to finish the GitHub Wiki setup.
+* Udom Vathana to link the first three Issues to the Project Board.
+* Lao Panha to prepare the database structure.
+* Meuon Chettra to create the Telegram bot using BotFather.
 * Yeuon Sochiet to prepare the dashboard UI mockup.
 
-## Week 6: [5/16/2026] - User Registration & Database Integration
+---
 
-Attending:
-LORN David, Udom Vathna, Meurn Chettra , Yeuon Sochiet and Lao Panha.
+# Team Roles
 
-Status:
-Phase 2 Development
+| Name | Role | Responsibility |
+| :--- | :--- | :--- |
+| LORN David | Project Manager | Planning, Documentation, GitHub Wiki, Sprint Management |
+| Udom Vathana | Backend Developer | Node.js Backend, API Development, Database Integration |
+| Lao Panha | Database Manager | PostgreSQL Design, Database Maintenance, Data Validation |
+| Meuon Chettra | Bot & API Developer | Telegram Bot Development, API Integration, Testing |
+| Yeuon Sochiet | Frontend Developer | Dashboard UI Design, CRUD Interface, User Experience |
 
-Decisions Made:
-1. Completed Telegram bot setup using Telegraf.
-2. Implemented `/start` command.
-3. Connected Node.js backend with Neon PostgreSQL database.
-4. Added automatic user registration system.
-5. Stored Telegram user data into PostgreSQL.
-6. Added returning user detection logic.
-7. Created system architecture design.
-8. Finalized database schema for user management.
+---
 
-Completed Tasks:
-* Created `.env` configuration
-* Connected Neon database
-* Created PostgreSQL users table
-* Added database connection pool
-* Added Telegram bot commands
-* Added Express.js server
-* Tested `/start` registration flow
-* Tested returning user workflow
+*(Add new entries at the top of this page every week)*
