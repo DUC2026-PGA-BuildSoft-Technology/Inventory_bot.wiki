@@ -1,58 +1,19 @@
 # Meeting Minutes Log
 
-Week 9: 06/06/2026 - Business Logic Integration and CI/CD Deployment
+<html>
+<body>
+<!--StartFragment--><html><head></head><body><h1>Meeting Minutes Log</h1><h2>Week 9: [06/06/2026] - Business Logic Integration &amp; CI/CD Deployment</h2><p>Attending:</p><ul><li><p>LORN David</p></li><li><p>Udom Vathana</p></li><li><p>Lao Panha</p></li><li><p>Meuon Chettra</p></li><li><p>Yeuon Sochiet</p></li></ul><p>Status:<br>Phase 3 Development</p><h3>Discussion</h3><ul><li><p>Reviewed system architecture.</p></li><li><p>Discussed API Payload Hooking.</p></li><li><p>Planned Synchronous and Asynchronous features.</p></li><li><p>Reviewed Render deployment workflow.</p></li><li><p>Planned GitHub CI/CD integration.</p></li></ul><h3>Decisions Made</h3><ol><li><p>Use Business Logic Layer to separate system functions.</p></li><li><p>Use Synchronous processing for:</p><ul><li><p>Login</p></li><li><p>Product Search</p></li><li><p>Stock Checking</p></li><li><p>Sales Recording</p></li></ul></li><li><p>Use Asynchronous processing for:</p><ul><li><p>Reports</p></li><li><p>Notifications</p></li><li><p>Database Backup</p></li><li><p>Analytics</p></li></ul></li><li><p>Implement automatic deployment from GitHub to Render.</p></li></ol><h3>Task Assignment</h3>
+Member | Task
+-- | --
+LORN David | System Architecture Design & CI/CD Setup
+Udom Vathana | Inventory Service Development
+Lao Panha | Sales Service Development
+Meuon Chettra | Database Integration & Testing
+Yeuon Sochiet | Report Service & Documentation
 
-Attending:
-
-LORN David
-Udom Vathana
-Lao Panha
-Meuon Chettra
-Yeuon Sochiet
-
-Status:
-Phase 3 Development
-
-Discussion
-Reviewed system architecture
-Discussed API payload flow
-Planned business logic structure
-Separated synchronous and asynchronous features
-Reviewed Render deployment setup
-Planned GitHub auto deployment
-Decisions Made
-Use layered architecture for system design
-Split services into:
-Auth Service
-Inventory Service
-Sales Service
-Report Service
-Use synchronous processing for real-time actions:
-Login
-Stock check
-Product search
-Sales recording
-Use asynchronous processing for background tasks:
-Reports
-Notifications
-Database backup
-Analytics
-Enable CI/CD from GitHub main branch to Render
-Task Assignment
-LORN David: System design and CI/CD setup
-Udom Vathana: Inventory service development
-Lao Panha: Sales service development
-Meuon Chettra: Database setup and testing
-Yeuon Sochiet: Report service and documentation
-Next Steps
-Build backend services
-Connect database with services
-Test API payload flow
-Enable auto deployment
-Start system integration testing
-Meeting Outcome
-
-Week 9 design completed. System architecture, API flow, business logic, and deployment pipeline are ready for implementation.
+<h3>Progress</h3><ul><li><p>Business Logic Design Completed.</p></li><li><p>API Payload Flow Completed.</p></li><li><p>Synchronous &amp; Asynchronous Flow Planned.</p></li><li><p>Deployment Workflow Designed.</p></li></ul><h3>Next Week</h3><ul><li><p>Implement service modules.</p></li><li><p>Connect database operations.</p></li><li><p>Configure automatic deployment.</p></li><li><p>Begin integration testing.</p></li></ul><h3>Meeting Outcome</h3><p>The team completed the design for Business Logic Integration, API Payload Hooking, Synchronous and Asynchronous processing, and CI/CD deployment workflow for the Smart-Stock Inventory Bot.</p></body></html><!--EndFragment-->
+</body>
+</html>
 
 ## Week 8: [5/30/2026] - Inventory Module & Dashboard Planning
 
