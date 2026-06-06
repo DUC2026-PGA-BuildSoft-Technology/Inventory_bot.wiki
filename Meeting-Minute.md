@@ -1,5 +1,59 @@
 # Meeting Minutes Log
 
+Week 9: 06/06/2026 - Business Logic Integration and CI/CD Deployment
+
+Attending:
+
+LORN David
+Udom Vathana
+Lao Panha
+Meuon Chettra
+Yeuon Sochiet
+
+Status:
+Phase 3 Development
+
+Discussion
+Reviewed system architecture
+Discussed API payload flow
+Planned business logic structure
+Separated synchronous and asynchronous features
+Reviewed Render deployment setup
+Planned GitHub auto deployment
+Decisions Made
+Use layered architecture for system design
+Split services into:
+Auth Service
+Inventory Service
+Sales Service
+Report Service
+Use synchronous processing for real-time actions:
+Login
+Stock check
+Product search
+Sales recording
+Use asynchronous processing for background tasks:
+Reports
+Notifications
+Database backup
+Analytics
+Enable CI/CD from GitHub main branch to Render
+Task Assignment
+LORN David: System design and CI/CD setup
+Udom Vathana: Inventory service development
+Lao Panha: Sales service development
+Meuon Chettra: Database setup and testing
+Yeuon Sochiet: Report service and documentation
+Next Steps
+Build backend services
+Connect database with services
+Test API payload flow
+Enable auto deployment
+Start system integration testing
+Meeting Outcome
+
+Week 9 design completed. System architecture, API flow, business logic, and deployment pipeline are ready for implementation.
+
 ## Week 8: [5/30/2026] - Inventory Module & Dashboard Planning
 
 **Attending:** LORN David, Udom Vathana, Lao Panha, Meuon Chettra, Yeuon Sochiet.
