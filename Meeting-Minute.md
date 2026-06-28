@@ -1,61 +1,153 @@
 # Meeting Minutes Log
 
-Week 9: 06/06/2026 - Business Logic Integration and CI/CD Deployment
+# Meeting Minutes Log
+## Week 11: [27/06/2026] - Testing, Staging Deployment & Staging Audit Preparation
 
-Attending:
+### 👥 Attending
+* **LORN David** (Project Manager & Scrum Master)
+* **Udom Vathana** (Lead Bot Developer)
+* **Lao Panha** (Database & Transaction Safety Developer)
+* **Meuon Chettra** (API Integration Specialist)
+* **Yeuon Sochiet** (UI Designer & Project Board Coordinator)
 
-LORN David
-Udom Vathana
-Lao Panha
-Meuon Chettra
-Yeuon Sochiet
+### 📊 Status
+* **Sprint 5 Completion / Sprint 6 Initialization** (Final Staging & Auditing Phase)
 
-Status:
-Phase 3 Development
+---
 
-Discussion
-Reviewed system architecture
-Discussed API payload flow
-Planned business logic structure
-Separated synchronous and asynchronous features
-Reviewed Render deployment setup
-Planned GitHub auto deployment
-Decisions Made
-Use layered architecture for system design
-Split services into:
-Auth Service
-Inventory Service
-Sales Service
-Report Service
-Use synchronous processing for real-time actions:
-Login
-Stock check
-Product search
-Sales recording
-Use asynchronous processing for background tasks:
-Reports
-Notifications
-Database backup
-Analytics
-Enable CI/CD from GitHub main branch to Render
-Task Assignment
-LORN David: System design and CI/CD setup
-Udom Vathana: Inventory service development
-Lao Panha: Sales service development
-Meuon Chettra: Database setup and testing
-Yeuon Sochiet: Report service and documentation
-Next Steps
-Build backend services
-Connect database with services
-Test API payload flow
-Enable auto deployment
-Start system integration testing
-Meeting Outcome
+### 💬 Discussion
+* **Week 11 Milestone Deliverables**: Reviewed the requirements to pass the final preparation audit: compiling a 15+ test case verification matrix, ensuring zero-crash behavior under interaction attacks, listing the active staging bot handle in the README, and merging all branches into `main`.
+* **Verification Test Matrix**: Discussed structuring a test matrix page in the Wiki. The team aligned on documenting **36 distinct test cases** covering happy paths (start menu, catalog, sales list, checkout, View Reports, user promotion, stock clear, user deletion, status toggling, product creation, updates), boundaries (inventory limits), negative cases (API offline), and execution attacks (malformed parameters, random strings, role verification, user bans, banned requests block, duplicate barcodes).
+* **Zero-Argument Adjustments, Customizations & Reports**:
+  * Verified that the **Stock Manager** (stock-manager role) can perform Stock In/Out directly via `[ ➕ Add 1/5/10 ]`, `[ ➖ Sub 1/5/10 ]`, `[ 🧹 Clear Stock ]` buttons, type custom values, or add new products to the catalog using the conversational wizard.
+  * Verified that the **Owner & Manager** (owner and manager roles) can securely edit product specifications, delete items permanently, retrieve rolling daily, weekly, or monthly sales and stock movement logs summaries via the new **`📊 View Reports`**, and manage, promote, ban, or delete user accounts using the **`👤 Manage Users`** panel.
+  * Checked visual image rendering on product details pages using Unsplash photos.
+* **Zero-Crash Staging Assessment**: Checked `bot.catch(...)` and fallback routing. Inspected command parameters validation and error catch blocks. **Udom Vathana** and **Meuon Chettra** verified that the bot handles unhandled inputs (e.g. empty arguments in `/sell` or `/check_stock`, or unhandled media files/stickers) gracefully by responding with correct instructions instead of throwing exceptions.
+* **Production Deployment to Render**: Checked the backend server startup configurations on Render. Confirmed the Express server and PostgreSQL Neon DB integrations operate stably under long polling.
+* **Agile Board Clean-Up**: Verified that all task cards are mapped to developers and moved to the **Done** column on the Project Board.
 
-Week 9 design completed. System architecture, API flow, business logic, and deployment pipeline are ready for implementation.
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h1>Meeting Minutes Log</h1><h2>Week 9: [06/06/2026] - Business Logic Integration &amp; CI/CD Deployment</h2><p>Attending:</p><ul><li><p>LORN David</p></li><li><p>Udom Vathana</p></li><li><p>Lao Panha</p></li><li><p>Meuon Chettra</p></li><li><p>Yeuon Sochiet</p></li></ul><p>Status:<br>Phase 3 Development</p><h3>Discussion</h3><ul><li><p>Reviewed system architecture.</p></li><li><p>Discussed API Payload Hooking.</p></li><li><p>Planned Synchronous and Asynchronous features.</p></li><li><p>Reviewed Render deployment workflow.</p></li><li><p>Planned GitHub CI/CD integration.</p></li></ul><h3>Decisions Made</h3><ol><li><p>Use Business Logic Layer to separate system functions.</p></li><li><p>Use Synchronous processing for:</p><ul><li><p>Login</p></li><li><p>Product Search</p></li><li><p>Stock Checking</p></li><li><p>Sales Recording</p></li></ul></li><li><p>Use Asynchronous processing for:</p><ul><li><p>Reports</p></li><li><p>Notifications</p></li><li><p>Database Backup</p></li><li><p>Analytics</p></li></ul></li><li><p>Implement automatic deployment from GitHub to Render.</p></li></ol><h3>Task Assignment</h3>
+---
+
+### ⚙️ Decisions Made
+* **Publish the Test Matrix Page** to the GitHub Wiki immediately.
+* **Add Staging Link to README**: Place the active Telegram bot handle (e.g., `@SmartStockInventoryBot`) in the project's root `README.md` file.
+* **Merge All Active Pull Requests**: Finalize branch merges into the `main` branch to ensure the working directory is clean before the instructor demonstration.
+
+---
+
+### 📋 Task Assignment
+
+| Member | Task | Deliverable Alignment |
+| :--- | :--- | :--- |
+| **LORN David** | Test Matrix Wiki Page Compilation & Final README Review | 1. Test Matrix Page & 3. Production Staging Link |
+| **Udom Vathana** | Telegram Button Navigation, Sales List Service & Callback Logic | 2. Elimination of Typed Arguments & 3. Graceful Spinner Resolution |
+| **Lao Panha** | Transaction Safety Testing, Database Validation & Sales logging | 2. Elimination of Typed Arguments (DB Layer) |
+| **Meuon Chettra** | Inline Keyboard Integration, Exchange API Testing & Catalog Flow | 2. Elimination of Typed Arguments (UI Layer) |
+| **Yeuon Sochiet** | UI Screenshots, Button Map Layouts & Project Board Sync | 4. Agile Progress Verification |
+
+---
+
+### 📈 Progress
+* [x] **Wiki Test Matrix Page**: Compiled with 36 comprehensive verification cases (happy paths, boundaries, and attacks).
+* [x] **Zero-Crash Checks**: All bot command parameters validated, exception blocks checked, and fallback media handler added.
+* [x] **Staging Link Integration**: Staging Telegram bot handle added to `README.md`.
+* [x] **Pull Request Merges**: All active developer branches merged into the main production branch.
+* [x] **Project Board Update**: Tasks moved to the Done column.
+
+---
+
+### 🗓️ Next Week
+* Present the live project demo to the course instructors during the final evaluation.
+* Deliver the final presentation deck.
+* Hand over final project files and database seed credentials.
+
+---
+
+### 🔔 Meeting Outcome
+The team successfully completed all Week 11 milestone deliverables. The Test Matrix Wiki page has been published, all branches have been merged, and the staging bot is deployed and verified as zero-crash compliant. The project is fully ready for the final audit and live demonstration.
+
+---
+
+### 📝 Final Sign-Off & Verification Record
+By signing below, the development team confirms that the staging version is verified, clean of active development pull requests, and ready for deployment:
+
+*   **LORN David** (Project Manager): *Approved & Signed* ✍️
+*   **Udom Vathana** (Lead Bot Developer): *Approved & Signed* ✍️
+*   **Lao Panha** (Database Developer): *Approved & Signed* ✍️
+*   **Meuon Chettra** (API Developer): *Approved & Signed* ✍️
+*   **Yeuon Sochiet** (UI/QA Coordinator): *Approved & Signed* ✍️
+
+
+## Week 10: [20/06/2026] - User Experience Enhancement & Sprint 5 Completion
+
+### 👥 Attending
+* **LORN David** (Project Manager & Scrum Master)
+* **Udom Vathana** (Lead Bot Developer)
+* **Lao Panha** (Database & Transaction Safety Developer)
+* **Meuon Chettra** (API Integration Specialist)
+* **Yeuon Sochiet** (UI Designer & Project Board Coordinator)
+
+### 📊 Status
+* **Phase 3 Development** (Sprint 5)
+
+---
+
+### 💬 Discussion
+* **Week 10 Milestone Alignment**: Reviewed the four instructor deliverables required for the technical audit: User Guide Wiki, Elimination of Typed Arguments, Graceful Spinner Resolution, and Agile Progress Verification.
+* **System Architecture Integration**: Verified that button clicks trigger in-memory lists within the Node.js backend to prevent database bloat, and write to the PostgreSQL database (`sales`, `products`, and `stock_logs` tables) in a single atomic database transaction.
+* **User History Validation**: Confirmed that the new button-based navigation satisfies the requirements from the May 23 Stakeholder Interviews:
+  * Fast stock checks on buttons for **Chettra (Seller 1)** and **Sochhiet (Seller 2)**.
+  * Real-time automated stock updates using database locking (`SELECT FOR UPDATE`) for **David (Owner)**.
+  * Robust log auditing and low-stock alerts to prevent missing entries for the **Stock Manager**.
+* **Hanging Spinner Fixes**: Inspected and verified the fix for the callback spinner issue. **Udom Vathana** verified that every action handler immediately invokes `ctx.answerCbQuery()` to satisfy the Graceful Spinner Resolution requirement.
+* **Project Board Sync**: Audited the Sprint 5 GitHub Project Board, ensuring task cards link directly to verified developers.
+
+---
+
+### ⚙️ Decisions Made
+* **Enforce a 100% button-driven inventory workflow for all roles**:
+  * **Sellers (seller)**: Browse ➔ View Details ➔ Add to Sales List ➔ Confirm Sale.
+  * **Stock Managers (stock-manager)**: Stock Adjustment menu buttons (`Add 1/5/10`, `Sub 1/5/10`, `Clear Stock`) and catalog product creation to perform direct Stock In/Out/Write-offs and catalog additions.
+  * **Owners & Managers (owner & manager)**: Main Menu shortcut buttons to generate multi-timeframe sales and stock movement reports (daily, weekly, monthly), and manage, ban, or delete user accounts.
+  This completely replaces manual keyboard entries, eliminating typed arguments for all roles.
+* **Verify Transaction Lock Durability**: Ensure sales confirmations apply database transaction locks to prevent stock count overlaps.
+* **Resolve Callbacks Immediately**: Enforce query resolution in all Telegram callback methods to prevent interface hanging.
+* **Finalize Project Board Assignments**: Align all task cards to developers prior to the technical audit.
+
+---
+
+### 📋 Task Assignment
+
+| Member | Task | Deliverable Alignment |
+| :--- | :--- | :--- |
+| **LORN David** | GitHub Wiki User Guide Compiling & Sprint 5 Review | 1. User Guide Initialization |
+| **Udom Vathana** | Telegram Button Navigation, Sales List Service & Callback Logic | 2. Elimination of Typed Arguments & 3. Graceful Spinner Resolution |
+| **Lao Panha** | Transaction Safety Testing, Database Validation & Sales logging | 2. Elimination of Typed Arguments (DB Layer) |
+| **Meuon Chettra** | Inline Keyboard Integration, Exchange API Testing & Catalog Flow | 2. Elimination of Typed Arguments (UI Layer) |
+| **Yeuon Sochiet** | UI Screenshots, Button Map Layouts & Project Board Sync | 4. Agile Progress Verification |
+
+---
+
+### 📈 Progress
+* [x] **User Guide Initialization**: Completed and structured in the GitHub Wiki with explicit textual maps of the button interfaces.
+* [x] **Elimination of Typed Arguments**: Implemented an in-memory Sales List Service and button-based confirmation workflow, allowing complete sales processing entirely via button clicks.
+* [x] **Graceful Spinner Resolution**: Resolved all Telegram loading spinner hanging issues by integrating immediate callback answers.
+* [x] **Agile Progress Verification**: Sync'd all Sprint 5 Project Board task cards, verifying developer assignments.
+
+---
+
+### 🗓️ Next Week
+* Perform final end-to-end integration and load testing on Render.
+* Compile demo scripts and slide decks for the final project presentation.
+* Finalize the repository README and database schema documentation.
+
+---
+
+### 🔔 Meeting Outcome
+The team successfully completed all Week 10 milestone deliverables. The Smart-Stock Inventory Bot is fully verified and prepared for the technical audit, featuring clean, button-based interfaces that comply with the course requirements.
+
+
+<h2>Week 9: [06/06/2026] - Business Logic Integration &amp; CI/CD Deployment</h2><p>Attending:</p><ul><li><p>LORN David</p></li><li><p>Udom Vathana</p></li><li><p>Lao Panha</p></li><li><p>Meuon Chettra</p></li><li><p>Yeuon Sochiet</p></li></ul><p>Status:<br>Phase 3 Development</p><h3>Discussion</h3><ul><li><p>Reviewed system architecture.</p></li><li><p>Discussed API Payload Hooking.</p></li><li><p>Planned Synchronous and Asynchronous features.</p></li><li><p>Reviewed Render deployment workflow.</p></li><li><p>Planned GitHub CI/CD integration.</p></li></ul><h3>Decisions Made</h3><ol><li><p>Use Business Logic Layer to separate system functions.</p></li><li><p>Use Synchronous processing for:</p><ul><li><p>Login</p></li><li><p>Product Search</p></li><li><p>Stock Checking</p></li><li><p>Sales Recording</p></li></ul></li><li><p>Use Asynchronous processing for:</p><ul><li><p>Reports</p></li><li><p>Notifications</p></li><li><p>Database Backup</p></li><li><p>Analytics</p></li></ul></li><li><p>Implement automatic deployment from GitHub to Render.</p></li></ol><h3>Task Assignment</h3>
 Member | Task
 -- | --
 LORN David | System Architecture Design & CI/CD Setup
@@ -63,7 +155,6 @@ Udom Vathana | Inventory Service Development
 Lao Panha | Sales Service Development
 Meuon Chettra | Database Integration & Testing
 Yeuon Sochiet | Report Service & Documentation
-
 <h3>Progress</h3><ul><li><p>Business Logic Design Completed.</p></li><li><p>API Payload Flow Completed.</p></li><li><p>Synchronous &amp; Asynchronous Flow Planned.</p></li><li><p>Deployment Workflow Designed.</p></li></ul><h3>Next Week</h3><ul><li><p>Implement service modules.</p></li><li><p>Connect database operations.</p></li><li><p>Configure automatic deployment.</p></li><li><p>Begin integration testing.</p></li></ul><h3>Meeting Outcome</h3><p>The team completed the design for Business Logic Integration, API Payload Hooking, Synchronous and Asynchronous processing, and CI/CD deployment workflow for the Smart-Stock Inventory Bot.</p></body></html><!--EndFragment-->
 </body>
 </html>
