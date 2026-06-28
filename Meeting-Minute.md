@@ -1,6 +1,6 @@
 # Meeting Minutes Log
 
-# Week 9: 06/06/2026 - Business Logic Integration and CI/CD Deployment
+Week 9: 06/06/2026 - Business Logic Integration and CI/CD Deployment
 
 Attending:
 
