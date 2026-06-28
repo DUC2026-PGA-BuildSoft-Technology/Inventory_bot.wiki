@@ -1,6 +1,5 @@
 # Meeting Minutes Log
 
-# Meeting Minutes Log
 ## Week 11: [27/06/2026] - Testing, Staging Deployment & Staging Audit Preparation
 
 ### 👥 Attending
